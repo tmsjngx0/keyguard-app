@@ -42,11 +42,11 @@ class ModifyCipherById(
 
         val dao = database.cipherQueries
         val now = Clock.System.now()
-        val models = dao
-            .get()
-            .executeAsList()
-            .filter {
-                it.cipherId in cipherIds
+        val models = cipherIds
+            .mapNotNull { cipherId ->
+                dao
+                    .getByCipherId(cipherId)
+                    .executeAsOneOrNull()
             }
             .mapNotNull { model ->
                 // If the cipher was not properly decoded, then

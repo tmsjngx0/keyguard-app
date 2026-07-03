@@ -2,6 +2,7 @@ package com.artemchep.keyguard.feature.duplicates.list
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Merge
 import androidx.compose.runtime.Composable
 import arrow.core.partially1
@@ -347,7 +348,7 @@ fun produceDuplicatesListState(
                     allItems += VaultItem2.Button(
                         id = "merge." + group.id,
                         title = translate(Res.string.ciphers_action_merge_title),
-                        shapeState = ShapeState.END,
+                        shapeState = ShapeState.CENTER,
                         leading = icon(Icons.Outlined.Merge, Icons.Outlined.Add),
                         onClick = {
                             val ciphers = groupedItems
@@ -356,6 +357,22 @@ fun produceDuplicatesListState(
                                 cipherMerge = cipherToolbox.cipherMerge,
                                 ciphers = ciphers,
                             )
+                        },
+                    )
+                    allItems += VaultItem2.Button(
+                        id = "trash." + group.id,
+                        title = translate(Res.string.ciphers_action_trash_title),
+                        shapeState = ShapeState.END,
+                        leading = icon(Icons.Outlined.Delete),
+                        onClick = {
+                            val ciphers = groupedItems
+                                .map { it.source }
+                            val action = cipherTrashAction(
+                                confirmationRouteFactory = confirmationRouteFactory,
+                                trashCipherById = cipherToolbox.trashCipherById,
+                                ciphers = ciphers,
+                            )
+                            action.onClick?.invoke()
                         },
                     )
                     allItems

@@ -304,7 +304,7 @@ fun produceAddScreenState(
         }
 
         val mergePostActionSink = mutablePersistedFlow<CreateRequest.Merge.PostAction?>("merge.post_action") {
-            null
+            CreateRequest.Merge.PostAction.TRASH
         }
         mergePostActionSink
             .map { mergePostAction ->
